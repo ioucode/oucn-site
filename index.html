@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>OUCN AI — Intelligence in Motion</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=4">
 </head>
 <body>
   <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
@@ -138,10 +138,10 @@
         <div class="demo-shell spotlight-card reveal">
           <div class="demo-toolbar">
             <div class="demo-tabs" role="tablist" aria-label="AI capability demos">
-              <button type="button" class="demo-tab is-active mono" role="tab" id="tab-reasoning" aria-selected="true" aria-controls="demo-stage" data-demo="reasoning">01 Reasoning</button>
-              <button type="button" class="demo-tab mono" role="tab" id="tab-vision" aria-selected="false" aria-controls="demo-stage" data-demo="vision">02 Multimodal Vision</button>
-              <button type="button" class="demo-tab mono" role="tab" id="tab-agents" aria-selected="false" aria-controls="demo-stage" data-demo="agents">03 Agentic Flow</button>
-              <button type="button" class="demo-tab mono" role="tab" id="tab-realtime" aria-selected="false" aria-controls="demo-stage" data-demo="realtime">04 Realtime Stream</button>
+              <button type="button" class="demo-tab is-active mono" role="tab" id="tab-reasoning" aria-selected="true" tabindex="0" aria-controls="demo-stage" data-demo="reasoning">01 Reasoning</button>
+              <button type="button" class="demo-tab mono" role="tab" id="tab-vision" aria-selected="false" tabindex="-1" aria-controls="demo-stage" data-demo="vision">02 Multimodal Vision</button>
+              <button type="button" class="demo-tab mono" role="tab" id="tab-agents" aria-selected="false" tabindex="-1" aria-controls="demo-stage" data-demo="agents">03 Agentic Flow</button>
+              <button type="button" class="demo-tab mono" role="tab" id="tab-realtime" aria-selected="false" tabindex="-1" aria-controls="demo-stage" data-demo="realtime">04 Realtime Stream</button>
             </div>
             <button type="button" id="demo-replay" class="btn-chip mono">Replay Trace</button>
           </div>
@@ -524,7 +524,7 @@
         <button type="button" id="lightbox-close" class="btn-close mono" aria-label="Close preview">ESC</button>
       </div>
       <div class="lightbox-body">
-        <img id="lightbox-img" src="/assets/ai-multimodal.png" alt="" class="lightbox-img">
+        <img id="lightbox-img" alt="" class="lightbox-img">
         <div class="lightbox-info">
           <div id="lightbox-meta" class="mono lightbox-meta"></div>
           <p id="lightbox-prompt" class="lightbox-prompt"></p>
@@ -533,6 +533,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="/js/app.js?v=3"></script>
+  <script type="module" src="/js/app.js?v=4"></script>
 </body>
 </html>

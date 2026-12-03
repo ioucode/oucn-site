@@ -18,7 +18,7 @@ const DEMO_SCENARIOS = {
       { tone: "log-muted", text: "[THINK 03] Pad indices to 64-byte cache lines to eliminate false sharing." },
       { tone: "log-accent", text: "[VERIFY] Memory invariant checked: producer writes payload -> release(tail)." },
       { tone: "log-ok", text: "[OUTPUT] Throughput scales linearly with zero mutex locks under token bursts." },
-      { tone: "log-text", text: "struct alignas(64) SpscRing { atomic<size_t> head, tail; /* acquire/release */ };" },
+      { tone: "log-text", text: "struct SpscRing { alignas(64) atomic<size_t> head; alignas(64) atomic<size_t> tail; };" },
     ],
   },
   vision: {
@@ -281,6 +281,7 @@ function renderDemoScenario(key) {
     const isMatch = tab.getAttribute("data-demo") === key;
     tab.classList.toggle("is-active", isMatch);
     tab.setAttribute("aria-selected", String(isMatch));
+    tab.setAttribute("tabindex", isMatch ? "0" : "-1");
     if (isMatch && stageEl) {
       stageEl.setAttribute("aria-labelledby", tab.id);
     }
@@ -318,11 +319,24 @@ function renderDemoScenario(key) {
 }
 
 function initDemoShowcase() {
-  const tabs = document.querySelectorAll(".demo-tab");
-  tabs.forEach((tab) => {
+  const tabs = Array.from(document.querySelectorAll(".demo-tab"));
+  tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => {
       const key = tab.getAttribute("data-demo");
       if (key) renderDemoScenario(key);
+    });
+    tab.addEventListener("keydown", (ev) => {
+      let nextIndex = null;
+      if (ev.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      else if (ev.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (ev.key === "Home") nextIndex = 0;
+      else if (ev.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
+      ev.preventDefault();
+      const targetTab = tabs[nextIndex];
+      const key = targetTab.getAttribute("data-demo");
+      if (key) renderDemoScenario(key);
+      targetTab.focus();
     });
   });
 
@@ -499,12 +513,19 @@ function engageWarp() {
 }
 
 /* 7. Shared Dialog Helper */
+function setBackgroundInert(isInert) {
+  document.querySelectorAll("header, main, footer").forEach((el) => {
+    el.inert = isInert;
+  });
+}
+
 function openDialog(dialog, triggerEl, onFocus) {
   if (dialog.hasAttribute("open")) return;
   dialog._lastTrigger = triggerEl || document.activeElement;
   if (typeof dialog.showModal === "function") {
     dialog.showModal();
   } else {
+    setBackgroundInert(true);
     dialog.setAttribute("open", "");
     dialog.classList.add("is-fallback-open");
   }
@@ -521,6 +542,7 @@ function closeDialog(dialog) {
   if (dialog.hasAttribute("open")) {
     dialog.removeAttribute("open");
     dialog.classList.remove("is-fallback-open");
+    setBackgroundInert(false);
     if (dialog._lastTrigger && typeof dialog._lastTrigger.focus === "function") {
       dialog._lastTrigger.focus();
     }
