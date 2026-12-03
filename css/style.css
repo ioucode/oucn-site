@@ -828,32 +828,32 @@ body {
   letter-spacing: 0.08em;
 }
 
-/* Modal Console */
-.modal-backdrop[hidden] {
-  display: none;
+/* Modal Console (native <dialog>) */
+.modal-dialog {
+  width: min(640px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: #080d1a;
+  color: var(--text);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
 }
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  padding: 1.25rem;
+.modal-dialog::backdrop {
   background: rgba(2, 4, 10, 0.76);
   backdrop-filter: blur(12px);
 }
 
 .modal-panel {
-  width: min(640px, 100%);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-strong);
-  background: #080d1a;
-  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.8);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
 }
 
 .modal-header {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -865,8 +865,9 @@ body {
 }
 
 .modal-output {
-  max-height: 260px;
-  min-height: 150px;
+  flex: 1 1 auto;
+  min-height: 96px;
+  max-height: 45dvh;
   overflow-y: auto;
   padding: 1.1rem 1.25rem;
   display: grid;
@@ -877,6 +878,7 @@ body {
 }
 
 .modal-form {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -892,6 +894,7 @@ body {
 
 .modal-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: 0;
   color: var(--text);
@@ -900,6 +903,7 @@ body {
 }
 
 .modal-hints {
+  flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
@@ -925,16 +929,16 @@ body {
   color: var(--text);
 }
 
-/* Reveal Animations */
-.reveal {
+/* Reveal Animations (progressive enhancement; translate preserves card tilt transform) */
+html.js-reveal .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  translate: 0 20px;
+  transition: opacity 0.75s var(--ease-out), translate 0.75s var(--ease-out);
 }
 
-.reveal.is-visible {
+html.js-reveal .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
 }
 
 /* Focus styles */
@@ -983,9 +987,9 @@ body {
     animation: none;
   }
 
-  .reveal {
+  html.js-reveal .reveal {
     opacity: 1;
-    transform: none;
+    translate: none;
     transition: none;
   }
 }

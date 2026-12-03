@@ -7,6 +7,7 @@ const THEMES = [
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let themeIndex = 0;
 let warpUntil = 0;
+let redrawStaticCanvas = null;
 
 function getCurrentTheme() {
   return THEMES[themeIndex];
@@ -58,7 +59,16 @@ function initSpaceCanvas() {
     particles.push(spawnParticle());
   }
 
-  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      resize();
+      if (reducedMotion) {
+        renderFrame(performance.now());
+      }
+    },
+    { passive: true }
+  );
   window.addEventListener(
     "pointermove",
     (ev) => {
@@ -167,6 +177,13 @@ function initSpaceCanvas() {
     }
   }
 
+  redrawStaticCanvas = () => {
+    if (reducedMotion) {
+      ctx.clearRect(0, 0, width, height);
+      renderFrame(performance.now());
+    }
+  };
+
   ctx.clearRect(0, 0, width, height);
   window.requestAnimationFrame(renderFrame);
 }
@@ -257,6 +274,8 @@ function initReveal() {
     return;
   }
 
+  document.documentElement.classList.add("js-reveal");
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -296,7 +315,7 @@ function initTelemetry() {
   }
 
   if (protoEl) {
-    protoEl.textContent = window.location.protocol === "https:" ? "HTTPS / TLS 1.3" : "LOCAL / PREVIEW";
+    protoEl.textContent = window.location.protocol === "https:" ? "HTTPS (CLIENT)" : "HTTP (LOCAL)";
   }
 
   updateViewport();
@@ -311,6 +330,10 @@ function cycleSpectrum() {
   const theme = getCurrentTheme();
   document.documentElement.setAttribute("data-theme", theme.id);
 
+  if (redrawStaticCanvas) {
+    redrawStaticCanvas();
+  }
+
   const telTheme = document.getElementById("tel-theme");
   if (telTheme) {
     telTheme.textContent = theme.label;
@@ -324,11 +347,18 @@ function cycleSpectrum() {
 }
 
 function engageWarp() {
-  warpUntil = performance.now() + 3200;
   const inlineLog = document.getElementById("inline-console-log");
+  if (reducedMotion) {
+    if (inlineLog) {
+      appendLogLine(inlineLog, "[WARP] Skipped: prefers-reduced-motion is active.", "log-muted");
+    }
+    return false;
+  }
+  warpUntil = performance.now() + 3200;
   if (inlineLog) {
     appendLogLine(inlineLog, "[WARP] Hyperdrive pulse engaged (3.2s)...", "log-ok");
   }
+  return true;
 }
 
 /* 6. Interactive Signal Console Modal */
@@ -346,23 +376,41 @@ function initConsoleModal() {
 
   if (!modal || !output || !form || !input) return;
 
+  let lastTrigger = null;
+
   function seedWelcome() {
     output.replaceChildren();
     appendLogLine(output, "OUCN Signal Console v1.0 · Zero-trust static runtime", "log-accent");
     appendLogLine(output, 'Type "help" for available commands.', "log-muted");
   }
 
-  function openModal() {
-    modal.hidden = false;
+  function openModal(triggerEl) {
+    if (modal.open) return;
+    lastTrigger = triggerEl || document.activeElement;
     if (output.childElementCount === 0) {
       seedWelcome();
+    }
+    if (typeof modal.showModal === "function") {
+      modal.showModal();
+    } else {
+      modal.setAttribute("open", "");
     }
     window.setTimeout(() => input.focus(), 20);
   }
 
   function closeModal() {
-    modal.hidden = true;
+    if (modal.open && typeof modal.close === "function") {
+      modal.close();
+    } else {
+      modal.removeAttribute("open");
+    }
   }
+
+  modal.addEventListener("close", () => {
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+  });
 
   function runCommand(raw) {
     const cmd = raw.trim().toLowerCase();
@@ -373,13 +421,19 @@ function initConsoleModal() {
       case "help":
         appendLogLine(output, "Commands: status | warp | spectrum | architecture | clear | help", "log-accent");
         break;
-      case "status":
-        appendLogLine(output, "[OK] Host: oucn.org · Edge: Cloudflare AOP mTLS · Origin: k3s Gateway", "log-ok");
-        appendLogLine(output, `[OK] Spectrum: ${getCurrentTheme().label} · Viewport: ${window.innerWidth}x${window.innerHeight}`, "log-ok");
+      case "status": {
+        const origin = window.location.origin || "local";
+        const proto = window.location.protocol.replace(":", "").toUpperCase();
+        appendLogLine(output, `[CLIENT] Origin: ${origin} · Protocol: ${proto}`, "log-ok");
+        appendLogLine(output, `[CLIENT] Spectrum: ${getCurrentTheme().label} · Viewport: ${window.innerWidth}x${window.innerHeight}`, "log-ok");
         break;
+      }
       case "warp":
-        engageWarp();
-        appendLogLine(output, "[OK] Starfield warp pulse triggered for 3.2s.", "log-ok");
+        if (engageWarp()) {
+          appendLogLine(output, "[OK] Starfield warp pulse triggered for 3.2s.", "log-ok");
+        } else {
+          appendLogLine(output, "[INFO] Warp skipped because prefers-reduced-motion is enabled.", "log-muted");
+        }
         break;
       case "spectrum": {
         const next = cycleSpectrum();
@@ -387,8 +441,8 @@ function initConsoleModal() {
         break;
       }
       case "architecture":
-        appendLogLine(output, "Cloudflare Edge (Strict TLS + AOP mTLS) -> Traefik Gateway API -> Nginx Unprivileged", "log-accent");
-        appendLogLine(output, "Security: Strict CSP (no unsafe-inline/eval), X-Frame-Options: DENY, Zero CDN deps.", "log-ok");
+        appendLogLine(output, "[STATIC PROFILE] Cloudflare Edge (Strict TLS + AOP mTLS) -> Traefik Gateway API -> Nginx Unprivileged", "log-accent");
+        appendLogLine(output, "[STATIC POLICY] Strict CSP, X-Frame-Options: DENY, zero third-party CDN deps.", "log-ok");
         break;
       case "clear":
         seedWelcome();
@@ -399,7 +453,7 @@ function initConsoleModal() {
     }
   }
 
-  triggers.forEach((btn) => btn.addEventListener("click", openModal));
+  triggers.forEach((btn) => btn.addEventListener("click", () => openModal(btn)));
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
 
   modal.addEventListener("click", (ev) => {
@@ -421,18 +475,12 @@ function initConsoleModal() {
   });
 
   window.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape" && !modal.hidden) {
-      closeModal();
-      return;
-    }
-    const tag = document.activeElement?.tagName;
-    const isTyping = tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable;
-    if ((ev.key === "k" || ev.key === "K") && (ev.metaKey || ev.ctrlKey || !isTyping)) {
+    if ((ev.key === "k" || ev.key === "K") && (ev.metaKey || ev.ctrlKey)) {
       ev.preventDefault();
-      if (modal.hidden) {
-        openModal();
-      } else {
+      if (modal.open) {
         closeModal();
+      } else {
+        openModal(document.activeElement);
       }
     }
   });
