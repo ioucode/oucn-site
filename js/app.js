@@ -4,10 +4,76 @@ const THEMES = [
   { id: "crimson", label: "CRIMSON", colorA: "251, 113, 133", colorB: "168, 85, 247" },
 ];
 
+const DEMO_SCENARIOS = {
+  reasoning: {
+    prompt: "Design a lock-free ring buffer strategy for token streaming and verify its memory ordering invariants.",
+    tags: ["Test-Time Compute", "RLVR", "Chain-of-Thought", "Formal Verification"],
+    modeBadge: "CHAIN-OF-THOUGHT TRACE",
+    metricsBadge: "SIMULATED · 6 STEPS",
+    showVisual: false,
+    showWave: false,
+    lines: [
+      { tone: "log-muted", text: "[THINK 01] Single-producer single-consumer (SPSC) queue avoids CAS contention." },
+      { tone: "log-muted", text: "[THINK 02] Acquire-release pairing on head/tail indices prevents reordering." },
+      { tone: "log-muted", text: "[THINK 03] Pad indices to 64-byte cache lines to eliminate false sharing." },
+      { tone: "log-accent", text: "[VERIFY] Memory invariant checked: producer writes payload -> release(tail)." },
+      { tone: "log-ok", text: "[OUTPUT] Throughput scales linearly with zero mutex locks under token bursts." },
+      { tone: "log-text", text: "struct alignas(64) SpscRing { atomic<size_t> head, tail; /* acquire/release */ };" },
+    ],
+  },
+  vision: {
+    prompt: "Analyze the spatial lighting, refractive geometry, and material cues in this synthesized latent sculpture.",
+    tags: ["Native Vision Tokens", "Optical Caustics", "Diffusion Prior", "Codex ImageGen"],
+    modeBadge: "MULTIMODAL SCENE PARSER",
+    metricsBadge: "SIMULATED · 1664×936",
+    showVisual: true,
+    showWave: false,
+    lines: [
+      { tone: "log-accent", text: "[VISION] Tokenizing 1664×936 frame into hierarchical spatial patches..." },
+      { tone: "log-muted", text: "[DEPTH] Central crystalline core suspended over low-luminance obsidian plane." },
+      { tone: "log-muted", text: "[OPTICS] Dual-spectrum dispersion: cyan (#22d3ee) rim + indigo (#6366f1) subsurface glow." },
+      { tone: "log-ok", text: "[SEMANTICS] Zero text artifacts · Balanced negative space for dark UI layering." },
+      { tone: "log-text", text: "Style Vector: { lighting: 'macro_studio', contrast: 'high', palette: 'obsidian_aurora' }" },
+    ],
+  },
+  agents: {
+    prompt: "Audit oucn-site for CSP compliance, fix accessibility issues, and validate the container build.",
+    tags: ["MCP Tooling", "Sandbox Execution", "Cross-Model Review", "GitOps"],
+    modeBadge: "MULTI-AGENT EXECUTION GRAPH",
+    metricsBadge: "SIMULATED · 4 AGENTS",
+    showVisual: false,
+    showWave: false,
+    lines: [
+      { tone: "log-accent", text: "[PLANNER] Decomposed task -> 1) Static Audit 2) Patch 3) Codex Review 4) OCI Digest" },
+      { tone: "log-muted", text: "[TOOL:AST] Verified 0 innerHTML sinks, 0 inline scripts, strict CSP headers active." },
+      { tone: "log-muted", text: "[REVIEW:CODEX] Flagged dialog focus trap & cache revalidation -> patch generated." },
+      { tone: "log-ok", text: "[SANDBOX] node --check passed · multi-arch linux/amd64 + linux/arm64 image built." },
+      { tone: "log-ok", text: "[DEPLOY] Pinned immutable sha256 digest and synced via Fleet GitOps." },
+    ],
+  },
+  realtime: {
+    prompt: "Stream multilingual voice synthesis with sub-200ms turn-taking and speculative token decoding.",
+    tags: ["Speculative Decoding", "FP8 Serving", "PagedAttention", "WebRTC / H3"],
+    modeBadge: "REALTIME STREAMING TELEMETRY",
+    metricsBadge: "SIMULATED · 210 TOK/S",
+    showVisual: false,
+    showWave: true,
+    lines: [
+      { tone: "log-accent", text: "[AUDIO-IN] VAD speech endpoint detected -> streaming acoustic frames..." },
+      { tone: "log-muted", text: "[DRAFT] Speculative draft model proposed 5 tokens -> 4/5 accepted by verifier." },
+      { tone: "log-muted", text: "[KV-CACHE] Prefix cache hit (94.2%) via PagedAttention block sharing." },
+      { tone: "log-ok", text: "[STREAM] First audio packet synthesized · Smooth barge-in interruption ready." },
+      { tone: "log-text", text: "Pipeline: Acoustic Encoder -> Sparse MoE Decode -> Neural Vocoder (Edge H3)" },
+    ],
+  },
+};
+
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let themeIndex = 0;
 let warpUntil = 0;
 let redrawStaticCanvas = null;
+let activeDemoKey = "reasoning";
+let activeStreamTimers = [];
 
 function getCurrentTheme() {
   return THEMES[themeIndex];
@@ -21,7 +87,7 @@ function appendLogLine(container, text, tone = "log-muted") {
   container.scrollTop = container.scrollHeight;
 }
 
-/* 1. Interactive 3D Starfield / Spatial Particle Canvas */
+/* 1. Interactive 3D Starfield Canvas */
 function initSpaceCanvas() {
   const canvas = document.getElementById("space-canvas");
   if (!canvas) return;
@@ -69,6 +135,7 @@ function initSpaceCanvas() {
     },
     { passive: true }
   );
+
   window.addEventListener(
     "pointermove",
     (ev) => {
@@ -78,6 +145,7 @@ function initSpaceCanvas() {
     },
     { passive: true }
   );
+
   window.addEventListener(
     "pointerleave",
     () => {
@@ -188,27 +256,110 @@ function initSpaceCanvas() {
   window.requestAnimationFrame(renderFrame);
 }
 
-/* 2. Spotlight, 3D Tilt Cards & Magnetic Buttons */
+/* 2. Interactive AI Showcase Tabs */
+function clearDemoTimers() {
+  activeStreamTimers.forEach((id) => window.clearTimeout(id));
+  activeStreamTimers = [];
+}
+
+function renderDemoScenario(key) {
+  const scenario = DEMO_SCENARIOS[key];
+  if (!scenario) return;
+  activeDemoKey = key;
+  clearDemoTimers();
+
+  const promptEl = document.getElementById("demo-prompt-text");
+  const tagsEl = document.getElementById("demo-tech-tags");
+  const modeBadge = document.getElementById("demo-mode-badge");
+  const metricsBadge = document.getElementById("demo-metrics-badge");
+  const visualSlot = document.getElementById("demo-visual-slot");
+  const waveSlot = document.getElementById("demo-wave-slot");
+  const streamEl = document.getElementById("demo-stream-output");
+  const stageEl = document.getElementById("demo-stage");
+
+  document.querySelectorAll(".demo-tab").forEach((tab) => {
+    const isMatch = tab.getAttribute("data-demo") === key;
+    tab.classList.toggle("is-active", isMatch);
+    tab.setAttribute("aria-selected", String(isMatch));
+    if (isMatch && stageEl) {
+      stageEl.setAttribute("aria-labelledby", tab.id);
+    }
+  });
+
+  if (promptEl) promptEl.textContent = scenario.prompt;
+  if (modeBadge) modeBadge.textContent = scenario.modeBadge;
+  if (metricsBadge) metricsBadge.textContent = scenario.metricsBadge;
+  if (visualSlot) visualSlot.hidden = !scenario.showVisual;
+  if (waveSlot) waveSlot.hidden = !scenario.showWave;
+
+  if (tagsEl) {
+    tagsEl.replaceChildren();
+    scenario.tags.forEach((tag) => {
+      const li = document.createElement("li");
+      li.textContent = tag;
+      tagsEl.appendChild(li);
+    });
+  }
+
+  if (!streamEl) return;
+  streamEl.replaceChildren();
+
+  if (reducedMotion) {
+    scenario.lines.forEach((item) => appendLogLine(streamEl, item.text, item.tone));
+    return;
+  }
+
+  scenario.lines.forEach((item, idx) => {
+    const timerId = window.setTimeout(() => {
+      appendLogLine(streamEl, item.text, item.tone);
+    }, idx * 240);
+    activeStreamTimers.push(timerId);
+  });
+}
+
+function initDemoShowcase() {
+  const tabs = document.querySelectorAll(".demo-tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-demo");
+      if (key) renderDemoScenario(key);
+    });
+  });
+
+  const replayBtn = document.getElementById("demo-replay");
+  if (replayBtn) {
+    replayBtn.addEventListener("click", () => renderDemoScenario(activeDemoKey));
+  }
+
+  renderDemoScenario(activeDemoKey);
+}
+
+/* 3. Spotlight, 3D Tilt Cards & Magnetic Buttons */
 function initInteractiveSurfaces() {
   if (reducedMotion) return;
 
   const cards = document.querySelectorAll(".spotlight-card");
   cards.forEach((card) => {
+    const isStaticShell = card.classList.contains("demo-shell");
     card.addEventListener("pointermove", (ev) => {
       const rect = card.getBoundingClientRect();
       const x = ev.clientX - rect.left;
       const y = ev.clientY - rect.top;
-      const rx = ((y / rect.height) - 0.5) * -5;
-      const ry = ((x / rect.width) - 0.5) * 5;
       card.style.setProperty("--mx", `${x.toFixed(1)}px`);
       card.style.setProperty("--my", `${y.toFixed(1)}px`);
-      card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      if (!isStaticShell) {
+        const rx = ((y / rect.height) - 0.5) * -4.5;
+        const ry = ((x / rect.width) - 0.5) * 4.5;
+        card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      }
     });
 
     card.addEventListener("pointerleave", () => {
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
+      if (!isStaticShell) {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      }
     });
   });
 
@@ -216,8 +367,8 @@ function initInteractiveSurfaces() {
   magnetics.forEach((btn) => {
     btn.addEventListener("pointermove", (ev) => {
       const rect = btn.getBoundingClientRect();
-      const dx = (ev.clientX - (rect.left + rect.width / 2)) * 0.16;
-      const dy = (ev.clientY - (rect.top + rect.height / 2)) * 0.16;
+      const dx = (ev.clientX - (rect.left + rect.width / 2)) * 0.14;
+      const dy = (ev.clientY - (rect.top + rect.height / 2)) * 0.14;
       btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
     });
     btn.addEventListener("pointerleave", () => {
@@ -244,13 +395,13 @@ function initInteractiveSurfaces() {
   }
 }
 
-/* 3. Reveal on Scroll & Animated Counters */
+/* 4. Progressive Reveal & Animated Counters */
 function animateCounter(el) {
   const target = Number(el.getAttribute("data-counter"));
   if (!Number.isFinite(target)) return;
   const decimals = Number(el.getAttribute("data-decimals") || "0");
   const suffix = el.getAttribute("data-suffix") || "";
-  const duration = 900;
+  const duration = 850;
   const start = performance.now();
 
   function tick(now) {
@@ -292,7 +443,7 @@ function initReveal() {
   nodes.forEach((el) => observer.observe(el));
 }
 
-/* 4. Live Client Telemetry */
+/* 5. Live Client Telemetry */
 function initTelemetry() {
   const viewportEl = document.getElementById("tel-viewport");
   const clockEl = document.getElementById("tel-clock");
@@ -324,7 +475,7 @@ function initTelemetry() {
   window.setInterval(updateClock, 1000);
 }
 
-/* 5. Theme & Warp Controls */
+/* 6. Theme & Warp Controls */
 function cycleSpectrum() {
   themeIndex = (themeIndex + 1) % THEMES.length;
   const theme = getCurrentTheme();
@@ -338,30 +489,57 @@ function cycleSpectrum() {
   if (telTheme) {
     telTheme.textContent = theme.label;
   }
-
-  const inlineLog = document.getElementById("inline-console-log");
-  if (inlineLog) {
-    appendLogLine(inlineLog, `[SPECTRUM] Switched palette -> ${theme.label}`, "log-accent");
-  }
   return theme;
 }
 
 function engageWarp() {
-  const inlineLog = document.getElementById("inline-console-log");
-  if (reducedMotion) {
-    if (inlineLog) {
-      appendLogLine(inlineLog, "[WARP] Skipped: prefers-reduced-motion is active.", "log-muted");
-    }
-    return false;
-  }
+  if (reducedMotion) return false;
   warpUntil = performance.now() + 3200;
-  if (inlineLog) {
-    appendLogLine(inlineLog, "[WARP] Hyperdrive pulse engaged (3.2s)...", "log-ok");
-  }
   return true;
 }
 
-/* 6. Interactive Signal Console Modal */
+/* 7. Shared Dialog Helper */
+function openDialog(dialog, triggerEl, onFocus) {
+  if (dialog.hasAttribute("open")) return;
+  dialog._lastTrigger = triggerEl || document.activeElement;
+  if (typeof dialog.showModal === "function") {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+    dialog.classList.add("is-fallback-open");
+  }
+  if (onFocus) {
+    window.setTimeout(onFocus, 20);
+  }
+}
+
+function closeDialog(dialog) {
+  if (typeof dialog.close === "function" && dialog.open) {
+    dialog.close();
+    return;
+  }
+  if (dialog.hasAttribute("open")) {
+    dialog.removeAttribute("open");
+    dialog.classList.remove("is-fallback-open");
+    if (dialog._lastTrigger && typeof dialog._lastTrigger.focus === "function") {
+      dialog._lastTrigger.focus();
+    }
+  }
+}
+
+function bindDialogLifecycle(dialog, closeBtn) {
+  if (closeBtn) closeBtn.addEventListener("click", () => closeDialog(dialog));
+  dialog.addEventListener("click", (ev) => {
+    if (ev.target === dialog) closeDialog(dialog);
+  });
+  dialog.addEventListener("close", () => {
+    if (dialog._lastTrigger && typeof dialog._lastTrigger.focus === "function") {
+      dialog._lastTrigger.focus();
+    }
+  });
+}
+
+/* 8. Interactive Playground Console Modal */
 function initConsoleModal() {
   const modal = document.getElementById("command-modal");
   const output = document.getElementById("modal-output");
@@ -371,62 +549,50 @@ function initConsoleModal() {
   const triggers = [
     document.getElementById("console-trigger"),
     document.getElementById("open-console-hero"),
-    document.getElementById("preview-open-btn"),
   ].filter(Boolean);
 
   if (!modal || !output || !form || !input) return;
 
-  let lastTrigger = null;
-
   function seedWelcome() {
     output.replaceChildren();
-    appendLogLine(output, "OUCN Signal Console v1.0 · Zero-trust static runtime", "log-accent");
-    appendLogLine(output, 'Type "help" for available commands.', "log-muted");
+    appendLogLine(output, "OUCN AI Interactive Playground · Client-side simulation", "log-accent");
+    appendLogLine(output, 'Try "models", "stack", "demo agents", "warp", "spectrum", or "help".', "log-muted");
   }
 
-  function openModal(triggerEl) {
-    if (modal.hasAttribute("open")) return;
-    lastTrigger = triggerEl || document.activeElement;
-    if (output.childElementCount === 0) {
-      seedWelcome();
-    }
-    if (typeof modal.showModal === "function") {
-      modal.showModal();
-    } else {
-      modal.setAttribute("open", "");
-      modal.classList.add("is-fallback-open");
-    }
-    window.setTimeout(() => input.focus(), 20);
+  function openPlayground(triggerEl) {
+    if (output.childElementCount === 0) seedWelcome();
+    openDialog(modal, triggerEl, () => input.focus());
   }
 
-  function closeModal() {
-    if (typeof modal.close === "function" && modal.open) {
-      modal.close();
-      return;
-    }
-    if (modal.hasAttribute("open")) {
-      modal.removeAttribute("open");
-      modal.classList.remove("is-fallback-open");
-      if (lastTrigger && typeof lastTrigger.focus === "function") {
-        lastTrigger.focus();
-      }
-    }
-  }
-
-  modal.addEventListener("close", () => {
-    if (lastTrigger && typeof lastTrigger.focus === "function") {
-      lastTrigger.focus();
-    }
-  });
+  bindDialogLifecycle(modal, closeBtn);
 
   function runCommand(raw) {
     const cmd = raw.trim().toLowerCase();
     if (!cmd) return;
     appendLogLine(output, `> ${cmd}`, "log-muted");
 
+    if (cmd.startsWith("demo ")) {
+      const target = cmd.slice(5).trim();
+      if (Object.prototype.hasOwnProperty.call(DEMO_SCENARIOS, target)) {
+        renderDemoScenario(target);
+        appendLogLine(output, `[OK] Switched Live Demo stage to "${target}".`, "log-ok");
+      } else {
+        appendLogLine(output, 'Available demos: reasoning | vision | agents | realtime', "log-muted");
+      }
+      return;
+    }
+
     switch (cmd) {
       case "help":
-        appendLogLine(output, "Commands: status | warp | spectrum | architecture | clear | help", "log-accent");
+        appendLogLine(output, "Commands: models | stack | demo <name> | warp | spectrum | status | clear", "log-accent");
+        break;
+      case "models":
+        appendLogLine(output, "[MODEL PROFILE] OUCN-1 Omni · Sparse MoE · 1M+ Context · Native Vision/Audio", "log-ok");
+        appendLogLine(output, "[MODEL PROFILE] OUCN-1 Reasoner · RLVR + Test-Time Compute Search", "log-ok");
+        break;
+      case "stack":
+        appendLogLine(output, "[AI STACK] Sparse MoE + Ring Attention + RLVR + FP8 PagedAttention + MCP Agents", "log-accent");
+        appendLogLine(output, "[WEB STACK] Zero-CDN Vanilla ES Modules + Canvas 3D + Strict CSP + CF AOP mTLS", "log-ok");
         break;
       case "status": {
         const origin = window.location.origin || "local";
@@ -447,10 +613,6 @@ function initConsoleModal() {
         appendLogLine(output, `[OK] Spectrum shifted to ${next.label}.`, "log-ok");
         break;
       }
-      case "architecture":
-        appendLogLine(output, "[STATIC PROFILE] Cloudflare Edge (Strict TLS + AOP mTLS) -> Traefik Gateway API -> Nginx Unprivileged", "log-accent");
-        appendLogLine(output, "[STATIC POLICY] Strict CSP, X-Frame-Options: DENY, zero third-party CDN deps.", "log-ok");
-        break;
       case "clear":
         seedWelcome();
         break;
@@ -460,12 +622,7 @@ function initConsoleModal() {
     }
   }
 
-  triggers.forEach((btn) => btn.addEventListener("click", () => openModal(btn)));
-  if (closeBtn) closeBtn.addEventListener("click", closeModal);
-
-  modal.addEventListener("click", (ev) => {
-    if (ev.target === modal) closeModal();
-  });
+  triggers.forEach((btn) => btn.addEventListener("click", () => openPlayground(btn)));
 
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
@@ -484,26 +641,66 @@ function initConsoleModal() {
   window.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && modal.hasAttribute("open") && typeof modal.showModal !== "function") {
       ev.preventDefault();
-      closeModal();
+      closeDialog(modal);
       return;
     }
     if ((ev.key === "k" || ev.key === "K") && (ev.metaKey || ev.ctrlKey)) {
       ev.preventDefault();
       if (modal.hasAttribute("open")) {
-        closeModal();
+        closeDialog(modal);
       } else {
-        openModal(document.activeElement);
+        openPlayground(document.activeElement);
       }
+    }
+  });
+}
+
+/* 9. Artwork Lightbox Modal */
+function initLightbox() {
+  const dialog = document.getElementById("lightbox-modal");
+  const closeBtn = document.getElementById("lightbox-close");
+  const titleEl = document.getElementById("lightbox-title");
+  const imgEl = document.getElementById("lightbox-img");
+  const metaEl = document.getElementById("lightbox-meta");
+  const promptEl = document.getElementById("lightbox-prompt");
+
+  if (!dialog || !titleEl || !imgEl || !metaEl || !promptEl) return;
+
+  bindDialogLifecycle(dialog, closeBtn);
+
+  document.querySelectorAll(".gallery-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const src = btn.getAttribute("data-lightbox-src") || "";
+      const title = btn.getAttribute("data-lightbox-title") || "Artwork Preview";
+      const meta = btn.getAttribute("data-lightbox-meta") || "";
+      const prompt = btn.getAttribute("data-lightbox-prompt") || "";
+      if (!src.startsWith("/assets/")) return;
+
+      titleEl.textContent = title.toUpperCase();
+      imgEl.src = src;
+      imgEl.alt = title;
+      metaEl.textContent = meta;
+      promptEl.textContent = prompt;
+      openDialog(dialog, btn, () => closeBtn && closeBtn.focus());
+    });
+  });
+
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && dialog.hasAttribute("open") && typeof dialog.showModal !== "function") {
+      ev.preventDefault();
+      closeDialog(dialog);
     }
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initSpaceCanvas();
+  initDemoShowcase();
   initInteractiveSurfaces();
   initReveal();
   initTelemetry();
   initConsoleModal();
+  initLightbox();
 
   const themeBtn = document.getElementById("theme-toggle");
   if (themeBtn) themeBtn.addEventListener("click", cycleSpectrum);

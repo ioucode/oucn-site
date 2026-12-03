@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="OUCN — Independent digital foundry exploring edge architecture, intelligent systems, and kinetic web craft.">
+  <meta name="description" content="OUCN AI — Frontier multimodal intelligence, verifiable reasoning, autonomous agent systems, and high-throughput inference architecture.">
   <meta name="theme-color" content="#04060d">
-  <meta property="og:title" content="OUCN — Signal Beyond Noise">
-  <meta property="og:description" content="Independent digital foundry exploring edge architecture, intelligent systems, and kinetic web craft.">
+  <meta property="og:title" content="OUCN AI — Intelligence in Motion">
+  <meta property="og:description" content="Exploring frontier multimodal models, sparse MoE reasoning, autonomous agent workflows, and real-time inference engineering.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oucn.org/">
-  <meta property="og:image" content="https://oucn.org/assets/grid-nebula.png">
+  <meta property="og:image" content="https://oucn.org/assets/ai-multimodal.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>OUCN — Signal Beyond Noise</title>
+  <title>OUCN AI — Intelligence in Motion</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="/css/style.css?v=2">
+  <link rel="stylesheet" href="/css/style.css?v=3">
 </head>
 <body>
   <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
@@ -23,7 +23,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="OUCN Home">
+      <a href="#top" class="brand" aria-label="OUCN AI Home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
             <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-width="1.75"/>
@@ -32,13 +32,14 @@
           </svg>
         </span>
         <span class="brand-name">OUCN</span>
-        <span class="brand-tag">ORG</span>
+        <span class="brand-tag">AI</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#domains" class="nav-link">Architecture</a>
-        <a href="#telemetry" class="nav-link">Systems</a>
-        <a href="#manifesto" class="nav-link">Manifesto</a>
+        <a href="#showcase" class="nav-link">Live Demo</a>
+        <a href="#gallery" class="nav-link">Visuals</a>
+        <a href="#stack" class="nav-link">Tech Stack</a>
+        <a href="#benchmarks" class="nav-link">Benchmarks</a>
       </nav>
 
       <div class="header-actions">
@@ -48,7 +49,7 @@
         </button>
         <button type="button" id="console-trigger" class="btn-command" aria-haspopup="dialog" aria-controls="command-modal">
           <span class="cmd-dot" aria-hidden="true"></span>
-          <span>Console</span>
+          <span>Playground</span>
           <kbd class="kbd">⌘K</kbd>
         </button>
       </div>
@@ -61,42 +62,45 @@
         <div class="hero-copy">
           <div class="status-pill reveal">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span class="mono">NODE // OUCN.ORG · EDGE ONLINE</span>
+            <span class="mono">OUCN-1 // FRONTIER MULTIMODAL &amp; REASONING LAB</span>
           </div>
 
           <h1 class="hero-title reveal">
-            <span class="title-line">SIGNAL</span>
-            <span class="title-line title-gradient">BEYOND</span>
-            <span class="title-line">NOISE.</span>
+            <span class="title-line">INTELLIGENCE</span>
+            <span class="title-line title-gradient">IN MOTION.</span>
           </h1>
 
           <p class="hero-lead reveal">
-            An independent digital foundry crafting resilient cloud-native infrastructure,
-            intelligent automation, and tactile spatial interfaces on the open web.
+            A modern AI showcase demonstrating frontier multimodal generation, verifiable
+            chain-of-thought reasoning, autonomous agent orchestration, and low-latency
+            inference engineering in one interactive surface.
           </p>
 
           <div class="hero-cta reveal">
-            <button type="button" id="warp-btn" class="btn-primary magnetic">
-              <span>Engage Warp</span>
+            <a href="#showcase" class="btn-primary magnetic">
+              <span>Explore Live Demo</span>
               <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+            </a>
+            <button type="button" id="warp-btn" class="btn-secondary magnetic">
+              <span>Engage Warp</span>
             </button>
             <button type="button" id="open-console-hero" class="btn-secondary magnetic">
-              <span>Launch Signal Console</span>
+              <span>Open Playground</span>
             </button>
           </div>
 
-          <dl class="hero-metrics reveal" aria-label="Architecture profile">
+          <dl class="hero-metrics reveal" aria-label="Reference AI architecture profile">
             <div class="metric-item">
-              <dt class="mono">EDGE MODEL</dt>
-              <dd>mTLS AOP</dd>
+              <dt class="mono">ARCHITECTURE</dt>
+              <dd>Sparse MoE</dd>
             </div>
             <div class="metric-item">
-              <dt class="mono">TARGET EDGE</dt>
-              <dd data-counter="14" data-suffix=" ms">14 ms</dd>
+              <dt class="mono">CONTEXT WINDOW</dt>
+              <dd data-counter="1024" data-suffix="K">1024K</dd>
             </div>
             <div class="metric-item">
-              <dt class="mono">SLO TARGET</dt>
-              <dd data-counter="99.98" data-decimals="2" data-suffix="%">99.98%</dd>
+              <dt class="mono">TARGET TTFT</dt>
+              <dd data-counter="140" data-suffix=" ms">140 ms</dd>
             </div>
           </dl>
         </div>
@@ -105,7 +109,7 @@
           <div class="visual-frame">
             <img
               src="/assets/hero-sculpture.png"
-              alt="Abstract refractive dark glass toroidal prism sculpture"
+              alt="Abstract refractive dark glass toroidal prism sculpture representing multimodal AI"
               class="hero-image"
               width="1664"
               height="936"
@@ -113,25 +117,161 @@
               fetchpriority="high"
             >
             <div class="visual-vignette" aria-hidden="true"></div>
-            <div class="hud-corner hud-tl mono" aria-hidden="true">35.6762° N · 139.6503° E</div>
-            <div class="hud-corner hud-br mono" aria-hidden="true">OPTICAL PRISM // REV 04</div>
+            <div class="hud-corner hud-tl mono" aria-hidden="true">OUCN-1 OMNI // LATENT CORE</div>
+            <div class="hud-corner hud-br mono" aria-hidden="true">CODEX IMAGEGEN · 1664×936</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="domains" class="section">
+    <section id="showcase" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow mono">01 // ARCHITECTURE MATRIX</span>
-          <h2 class="section-title">Engineered for speed, clarity, and permanence.</h2>
+          <span class="eyebrow mono">01 // INTERACTIVE AI SHOWCASE</span>
+          <h2 class="section-title">Experience reasoning, vision, agents, and realtime synthesis.</h2>
+          <p class="section-sub">
+            Switch modalities below to inspect simulated frontier inference traces, tool-calling
+            pipelines, and multimodal outputs inspired by modern AI research platforms.
+          </p>
+        </div>
+
+        <div class="demo-shell spotlight-card reveal">
+          <div class="demo-toolbar">
+            <div class="demo-tabs" role="tablist" aria-label="AI capability demos">
+              <button type="button" class="demo-tab is-active mono" role="tab" id="tab-reasoning" aria-selected="true" aria-controls="demo-stage" data-demo="reasoning">01 Reasoning</button>
+              <button type="button" class="demo-tab mono" role="tab" id="tab-vision" aria-selected="false" aria-controls="demo-stage" data-demo="vision">02 Multimodal Vision</button>
+              <button type="button" class="demo-tab mono" role="tab" id="tab-agents" aria-selected="false" aria-controls="demo-stage" data-demo="agents">03 Agentic Flow</button>
+              <button type="button" class="demo-tab mono" role="tab" id="tab-realtime" aria-selected="false" aria-controls="demo-stage" data-demo="realtime">04 Realtime Stream</button>
+            </div>
+            <button type="button" id="demo-replay" class="btn-chip mono">Replay Trace</button>
+          </div>
+
+          <div id="demo-stage" class="demo-stage" role="tabpanel" aria-labelledby="tab-reasoning">
+            <div class="demo-col demo-prompt-col">
+              <div class="demo-label mono">INPUT PROMPT</div>
+              <p id="demo-prompt-text" class="demo-prompt-text"></p>
+              <div class="demo-label mono">TECHNIQUES ACTIVE</div>
+              <ul id="demo-tech-tags" class="tag-list mono"></ul>
+              <div id="demo-visual-slot" class="demo-visual-slot" hidden>
+                <img
+                  src="/assets/ai-multimodal.png"
+                  alt="Translucent bioluminescent glass ribbon waves around a crystalline sphere"
+                  class="demo-inline-img"
+                  width="1664"
+                  height="936"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div id="demo-wave-slot" class="demo-wave-slot" hidden aria-hidden="true">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+            </div>
+
+            <div class="demo-col demo-output-col">
+              <div class="demo-output-head mono">
+                <span id="demo-mode-badge">CHAIN-OF-THOUGHT TRACE</span>
+                <span id="demo-metrics-badge">SIMULATED TRACE</span>
+              </div>
+              <div id="demo-stream-output" class="demo-stream mono" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow mono">02 // GENERATIVE VISUAL STUDIO</span>
+          <h2 class="section-title">High-craft bitmap synthesis powered by Codex ImageGen.</h2>
+          <p class="section-sub">
+            Every visual centerpiece on this page was synthesized with Codex image generation and
+            exact 16:9 optical framing. Select any artwork to inspect its prompt and lighting profile.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card spotlight-card reveal">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="/assets/ai-multimodal.png"
+              data-lightbox-title="Bioluminescent Latent Ribbon"
+              data-lightbox-meta="1664×936 · Spectral Caustics · Multimodal Synthesis"
+              data-lightbox-prompt="Translucent bioluminescent glass ribbon waves weaving around a suspended crystalline sphere on deep obsidian, refracting cyan and indigo caustics."
+            >
+              <img src="/assets/ai-multimodal.png" alt="Bioluminescent glass ribbon waves around a crystalline sphere" width="1664" height="936" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="gallery-caption">
+              <span class="mono gallery-kicker">SYNTHESIS 01 // VISION</span>
+              <h3>Bioluminescent Latent Ribbon</h3>
+              <p>Volumetric macro refraction exploring unified diffusion &amp; autoregressive vision priors.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card spotlight-card reveal">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="/assets/ai-architecture.png"
+              data-lightbox-title="Photonic Tensor Compute Fabric"
+              data-lightbox-meta="1664×936 · Isometric Macro · Hardware Visualization"
+              data-lightbox-prompt="Isometric macro visualization of matte-black silicon wafers with translucent fiber-optic light pathways and cyan-violet tensor compute nodes."
+            >
+              <img src="/assets/ai-architecture.png" alt="Isometric photonic AI neural compute fabric" width="1664" height="936" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="gallery-caption">
+              <span class="mono gallery-kicker">SYNTHESIS 02 // COMPUTE</span>
+              <h3>Photonic Tensor Fabric</h3>
+              <p>Visualizing high-bandwidth interconnect topologies for distributed MoE inference.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card spotlight-card reveal">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-src="/assets/grid-nebula.png"
+              data-lightbox-title="Spatial Horizon Wavefield"
+              data-lightbox-meta="1664×936 · Optical Horizon · Ambient Surface"
+              data-lightbox-prompt="Minimal dark spatial horizon artwork with refractive glass waves, subtle cyan and violet flares, and fine architectural light lines."
+            >
+              <img src="/assets/grid-nebula.png" alt="Minimal dark spatial horizon with refractive glass waves" width="1664" height="936" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="gallery-caption">
+              <span class="mono gallery-kicker">SYNTHESIS 03 // HORIZON</span>
+              <h3>Spatial Horizon Wavefield</h3>
+              <p>Atmospheric optical surface designed for low-glare dark interfaces and high-contrast depth.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow mono">03 // CORE AI TECHNOLOGY STACK</span>
+          <h2 class="section-title">The modern stack behind frontier intelligence.</h2>
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-wide spotlight-card reveal">
+          <article class="bento-card bento-full spotlight-card reveal">
             <div class="card-backdrop">
               <img
-                src="/assets/grid-nebula.png"
+                src="/assets/ai-architecture.png"
                 alt=""
                 class="card-bg-img"
                 loading="lazy"
@@ -139,82 +279,29 @@
                 aria-hidden="true"
               >
             </div>
-            <div class="card-content">
-              <div class="card-meta mono">
-                <span>MODULE 01</span>
-                <span class="badge">ZERO TRUST</span>
-              </div>
-              <h3>Edge-Native Topology</h3>
-              <p>
-                Global anycast edge routing backed by Authenticated Origin Pulls (mTLS),
-                declarative GitOps reconciliation, and immutable container digests.
-              </p>
-              <ul class="tag-list mono">
-                <li>Gateway API</li>
-                <li>mTLS AOP</li>
-                <li>GitOps Fleet</li>
-                <li>Strict CSP</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="bento-card spotlight-card reveal">
-            <div class="card-content">
-              <div class="card-meta mono">
-                <span>MODULE 02</span>
-                <span class="badge">AI LABS</span>
-              </div>
-              <h3>Autonomous Systems</h3>
-              <p>
-                Multi-agent workflows, deterministic evaluation pipelines, and low-latency
-                model orchestration built for real-world engineering velocity.
-              </p>
-              <div class="mini-bars" aria-hidden="true">
-                <span class="bar bar-1"></span>
-                <span class="bar bar-2"></span>
-                <span class="bar bar-3"></span>
-                <span class="bar bar-4"></span>
-                <span class="bar bar-5"></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card spotlight-card reveal">
-            <div class="card-content">
-              <div class="card-meta mono">
-                <span>MODULE 03</span>
-                <span class="badge">CRAFT</span>
-              </div>
-              <h3>Kinetic Interfaces</h3>
-              <p>
-                Zero-bloat, GPU-accelerated web craft that respects motion preferences,
-                accessibility semantics, and sub-second first paint.
-              </p>
-              <div class="orbit-widget" aria-hidden="true">
-                <span class="orbit-ring orbit-ring-outer"></span>
-                <span class="orbit-ring orbit-ring-inner"></span>
-                <span class="orbit-core"></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card bento-wide spotlight-card reveal">
             <div class="card-content split-card">
               <div>
                 <div class="card-meta mono">
-                  <span>MODULE 04</span>
-                  <span class="badge">OBSERVABILITY</span>
+                  <span>FOUNDATION LAYER</span>
+                  <span class="badge">SPARSE MOE</span>
                 </div>
-                <h3>Continuous Verification</h3>
+                <h3>Unified Multimodal Transformer</h3>
                 <p>
-                  Every deployment is cryptographically pinned, security-hardened at the HTTP
-                  layer, and continuously audited across edge and origin.
+                  Modern frontier models combine sparse Mixture-of-Experts routing with native
+                  multimodal tokenizers—activating only a fraction of parameters per token while
+                  scaling reasoning capacity across text, code, vision, and audio.
                 </p>
+                <ul class="tag-list mono">
+                  <li>Sparse MoE Routing</li>
+                  <li>Ring Attention (1M+ ctx)</li>
+                  <li>Native Vision Tokens</li>
+                  <li>RoPE Scaling</li>
+                </ul>
               </div>
-              <div class="signal-readout mono" aria-label="Live client viewport telemetry">
+              <div class="signal-readout mono" aria-label="Client runtime telemetry">
                 <div class="readout-row">
-                  <span class="readout-key">PROTOCOL</span>
-                  <span class="readout-val" id="tel-proto">HTTPS / H3</span>
+                  <span class="readout-key">CLIENT PROTOCOL</span>
+                  <span class="readout-val" id="tel-proto">HTTPS</span>
                 </div>
                 <div class="readout-row">
                   <span class="readout-key">VIEWPORT</span>
@@ -231,46 +318,160 @@
               </div>
             </div>
           </article>
+
+          <article class="bento-card bento-half spotlight-card reveal">
+            <div class="card-content">
+              <div class="card-meta mono">
+                <span>TECH 01</span>
+                <span class="badge">POST-TRAINING</span>
+              </div>
+              <h3>RLVR &amp; Test-Time Compute</h3>
+              <p>
+                Reinforcement Learning with Verifiable Rewards trains models to self-critique,
+                backtrack, and allocate dynamic compute at inference time for math, logic, and
+                software engineering tasks.
+              </p>
+              <ul class="tag-list mono">
+                <li>GRPO / PPO</li>
+                <li>Verifiable Sandboxes</li>
+                <li>Chain-of-Thought Search</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bento-card bento-half spotlight-card reveal">
+            <div class="card-content">
+              <div class="card-meta mono">
+                <span>TECH 02</span>
+                <span class="badge">INFERENCE</span>
+              </div>
+              <h3>High-Throughput Serving</h3>
+              <p>
+                Production AI latency depends on systems engineering: PagedAttention KV-cache
+                management, FP8 quantization, speculative decoding, and disaggregated prefill/decode
+                clusters.
+              </p>
+              <ul class="tag-list mono">
+                <li>FP8 / INT4 Quant</li>
+                <li>PagedAttention</li>
+                <li>Speculative Decoding</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bento-card bento-half spotlight-card reveal">
+            <div class="card-content">
+              <div class="card-meta mono">
+                <span>TECH 03</span>
+                <span class="badge">AGENTIC RUNTIME</span>
+              </div>
+              <h3>MCP Tools &amp; Multi-Agent Loops</h3>
+              <p>
+                Autonomous coding and research agents connect via Model Context Protocol (MCP),
+                run isolated container sandboxes, and cross-verify patches through independent
+                review models like Codex.
+              </p>
+              <ul class="tag-list mono">
+                <li>MCP Protocol</li>
+                <li>Isolated Sandboxes</li>
+                <li>Cross-Model Review</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bento-card bento-half spotlight-card reveal">
+            <div class="card-content">
+              <div class="card-meta mono">
+                <span>TECH 04</span>
+                <span class="badge">EDGE DELIVERY</span>
+              </div>
+              <h3>Zero-Trust Web &amp; Edge Craft</h3>
+              <p>
+                This site itself runs as an immutable non-root container behind Cloudflare mTLS AOP
+                and Traefik Gateway API—strict CSP, zero third-party scripts, and native Canvas
+                GPU rendering.
+              </p>
+              <ul class="tag-list mono">
+                <li>Strict CSP</li>
+                <li>Cloudflare AOP mTLS</li>
+                <li>Immutable OCI Digest</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="telemetry" class="section">
+    <section id="benchmarks" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow mono">02 // INTERACTIVE SIGNAL</span>
-          <h2 class="section-title">A living surface, not a static brochure.</h2>
+          <span class="eyebrow mono">04 // REFERENCE CAPABILITY PROFILE</span>
+          <h2 class="section-title">Balanced across reasoning, code, vision, and speed.</h2>
+          <p class="section-sub">
+            Illustrative capability targets modeled on current frontier AI evaluation suites
+            (not live benchmark runs).
+          </p>
         </div>
 
-        <div class="console-preview spotlight-card reveal">
-          <div class="console-bar">
-            <div class="console-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+        <div class="bench-grid reveal">
+          <div class="bench-card spotlight-card">
+            <div class="bench-head mono">
+              <span>GRADUATE REASONING (GPQA-STYLE)</span>
+              <span class="bench-score">86.4%</span>
             </div>
-            <span class="mono console-title">oucn://signal-console — interactive</span>
-            <button type="button" id="preview-open-btn" class="btn-chip mono">Focus Terminal</button>
+            <div class="bench-track" aria-hidden="true">
+              <div class="bench-fill bench-fill-86"></div>
+            </div>
+            <p class="bench-note">Multi-step test-time verification with structured hypothesis pruning.</p>
           </div>
-          <div class="console-body mono" id="inline-console-log" aria-live="polite">
-            <div class="log-line log-muted">&gt; boot oucn.org --mode=spatial --csp=strict</div>
-            <div class="log-line log-ok">[PROFILE] Edge target: Cloudflare AOP mTLS + Traefik Gateway API</div>
-            <div class="log-line log-ok">[POLICY] Zero third-party scripts · Strict CSP · Self-hosted assets</div>
-            <div class="log-line log-accent">&gt; Tip: Press [Ctrl+K / Cmd+K] or run "warp", "spectrum", "status" in Console.</div>
+
+          <div class="bench-card spotlight-card">
+            <div class="bench-head mono">
+              <span>AGENTIC CODING (SWE-STYLE)</span>
+              <span class="bench-score">78.2%</span>
+            </div>
+            <div class="bench-track" aria-hidden="true">
+              <div class="bench-fill bench-fill-78"></div>
+            </div>
+            <p class="bench-note">Autonomous repo navigation, test execution, and cross-model code review.</p>
+          </div>
+
+          <div class="bench-card spotlight-card">
+            <div class="bench-head mono">
+              <span>MULTIMODAL VISION (MMMU-STYLE)</span>
+              <span class="bench-score">82.9%</span>
+            </div>
+            <div class="bench-track" aria-hidden="true">
+              <div class="bench-fill bench-fill-83"></div>
+            </div>
+            <p class="bench-note">Native high-resolution diagram, UI layout, and spatial reasoning.</p>
+          </div>
+
+          <div class="bench-card spotlight-card">
+            <div class="bench-head mono">
+              <span>SPECULATIVE DECODE THROUGHPUT</span>
+              <span class="bench-score">210 tok/s</span>
+            </div>
+            <div class="bench-track" aria-hidden="true">
+              <div class="bench-fill bench-fill-92"></div>
+            </div>
+            <p class="bench-note">FP8 tensor-parallel serving with draft-model token verification.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="manifesto" class="section section-manifesto">
+    <section class="section section-manifesto">
       <div class="container manifesto-inner reveal">
-        <span class="eyebrow mono">03 // MANIFESTO</span>
+        <span class="eyebrow mono">05 // BUILD WITH CLARITY</span>
         <blockquote class="manifesto-quote">
-          Build systems that stay quiet under load, interfaces that feel weightless under the
-          cursor, and foundations clean enough to outlast the hype cycle.
+          Great AI products pair frontier model capability with fast, honest, and verifiable
+          engineering—from token generation down to the last pixel on screen.
         </blockquote>
         <div class="manifesto-foot mono">
           <span>OUCN.ORG</span>
           <span class="sep">/</span>
-          <span>ESTABLISHED 2026</span>
+          <span>AI SHOWCASE &amp; TECH LAB</span>
           <span class="sep">/</span>
           <a href="https://github.com/ioucode/oucn-site" class="inline-link" target="_blank" rel="noopener noreferrer">SOURCE ON GITHUB</a>
         </div>
@@ -281,40 +482,57 @@
   <footer class="site-footer">
     <div class="container footer-inner mono">
       <span>&copy; 2026 OUCN.ORG</span>
-      <span>CRAFTED WITH ZERO-BLOAT WEB STANDARDS</span>
+      <span>BUILT WITH ZERO-BLOAT WEB STANDARDS &amp; CODEX IMAGEGEN</span>
     </div>
   </footer>
 
   <dialog id="command-modal" class="modal-dialog" aria-labelledby="modal-title">
     <div class="modal-panel">
       <div class="modal-header">
-        <span id="modal-title" class="mono">OUCN // SIGNAL CONSOLE</span>
-        <button type="button" id="modal-close" class="btn-close mono" aria-label="Close console">ESC</button>
+        <span id="modal-title" class="mono">OUCN AI // INTERACTIVE PLAYGROUND</span>
+        <button type="button" id="modal-close" class="btn-close mono" aria-label="Close playground">ESC</button>
       </div>
       <div id="modal-output" class="modal-output mono" aria-live="polite"></div>
       <form id="command-form" class="modal-form" autocomplete="off">
-        <label for="command-input" class="sr-only">Enter command</label>
+        <label for="command-input" class="sr-only">Enter playground command</label>
         <span class="prompt-glyph mono" aria-hidden="true">&gt;</span>
         <input
           id="command-input"
           type="text"
           class="modal-input mono"
-          placeholder="Type help, status, warp, spectrum, clear..."
+          placeholder="Try: models, stack, demo reasoning, warp, spectrum, help..."
           maxlength="64"
           spellcheck="false"
         >
         <button type="submit" class="btn-chip mono">RUN</button>
       </form>
       <div class="modal-hints mono">
-        <button type="button" class="hint-chip" data-cmd="status">status</button>
+        <button type="button" class="hint-chip" data-cmd="models">models</button>
+        <button type="button" class="hint-chip" data-cmd="stack">stack</button>
+        <button type="button" class="hint-chip" data-cmd="demo agents">demo agents</button>
         <button type="button" class="hint-chip" data-cmd="warp">warp</button>
         <button type="button" class="hint-chip" data-cmd="spectrum">spectrum</button>
-        <button type="button" class="hint-chip" data-cmd="architecture">architecture</button>
         <button type="button" class="hint-chip" data-cmd="help">help</button>
       </div>
     </div>
   </dialog>
 
-  <script type="module" src="/js/app.js?v=2"></script>
+  <dialog id="lightbox-modal" class="modal-dialog lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span id="lightbox-title" class="mono">ARTWORK PREVIEW</span>
+        <button type="button" id="lightbox-close" class="btn-close mono" aria-label="Close preview">ESC</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="/assets/ai-multimodal.png" alt="" class="lightbox-img">
+        <div class="lightbox-info">
+          <div id="lightbox-meta" class="mono lightbox-meta"></div>
+          <p id="lightbox-prompt" class="lightbox-prompt"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/app.js?v=3"></script>
 </body>
 </html>
