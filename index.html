@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OUCN — Independent digital foundry exploring edge architecture, intelligent systems, and kinetic web craft.">
+  <meta name="theme-color" content="#04060d">
+  <meta property="og:title" content="OUCN — Signal Beyond Noise">
+  <meta property="og:description" content="Independent digital foundry exploring edge architecture, intelligent systems, and kinetic web craft.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oucn.org/">
+  <meta property="og:image" content="https://oucn.org/assets/grid-nebula.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>OUCN — Signal Beyond Noise</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-a" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-b" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="OUCN Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-width="1.75"/>
+            <circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.75"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">OUCN</span>
+        <span class="brand-tag">ORG</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#domains" class="nav-link">Architecture</a>
+        <a href="#telemetry" class="nav-link">Systems</a>
+        <a href="#manifesto" class="nav-link">Manifesto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Switch color spectrum" title="Switch spectrum">
+          <span class="spectrum-dot" aria-hidden="true"></span>
+          <span class="btn-label">Spectrum</span>
+        </button>
+        <button type="button" id="console-trigger" class="btn-command" aria-haspopup="dialog" aria-controls="command-modal">
+          <span class="cmd-dot" aria-hidden="true"></span>
+          <span>Console</span>
+          <kbd class="kbd">K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono">NODE // OUCN.ORG · EDGE ONLINE</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span class="title-line">SIGNAL</span>
+            <span class="title-line title-gradient">BEYOND</span>
+            <span class="title-line">NOISE.</span>
+          </h1>
+
+          <p class="hero-lead reveal">
+            An independent digital foundry crafting resilient cloud-native infrastructure,
+            intelligent automation, and tactile spatial interfaces on the open web.
+          </p>
+
+          <div class="hero-cta reveal">
+            <button type="button" id="warp-btn" class="btn-primary magnetic">
+              <span>Engage Warp</span>
+              <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+            </button>
+            <button type="button" id="open-console-hero" class="btn-secondary magnetic">
+              <span>Launch Signal Console</span>
+            </button>
+          </div>
+
+          <dl class="hero-metrics reveal" aria-label="System highlights">
+            <div class="metric-item">
+              <dt class="mono">EDGE TLS</dt>
+              <dd>mTLS 1.3</dd>
+            </div>
+            <div class="metric-item">
+              <dt class="mono">LATENCY</dt>
+              <dd data-counter="14" data-suffix=" ms">14 ms</dd>
+            </div>
+            <div class="metric-item">
+              <dt class="mono">UPTIME</dt>
+              <dd data-counter="99.98" data-decimals="2" data-suffix="%">99.98%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" id="hero-visual">
+          <div class="visual-frame">
+            <img
+              src="/assets/hero-sculpture.png"
+              alt="Abstract refractive dark glass toroidal prism sculpture"
+              class="hero-image"
+              width="1664"
+              height="936"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <div class="visual-vignette" aria-hidden="true"></div>
+            <div class="hud-corner hud-tl mono" aria-hidden="true">35.6762° N · 139.6503° E</div>
+            <div class="hud-corner hud-br mono" aria-hidden="true">OPTICAL PRISM // REV 04</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="domains" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow mono">01 // ARCHITECTURE MATRIX</span>
+          <h2 class="section-title">Engineered for speed, clarity, and permanence.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide spotlight-card reveal">
+            <div class="card-backdrop">
+              <img
+                src="/assets/grid-nebula.png"
+                alt=""
+                class="card-bg-img"
+                loading="lazy"
+                decoding="async"
+                aria-hidden="true"
+              >
+            </div>
+            <div class="card-content">
+              <div class="card-meta mono">
+                <span>MODULE 01</span>
+                <span class="badge">ZERO TRUST</span>
+              </div>
+              <h3>Edge-Native Topology</h3>
+              <p>
+                Global anycast edge routing backed by Authenticated Origin Pulls (mTLS),
+                declarative GitOps reconciliation, and immutable container digests.
+              </p>
+              <ul class="tag-list mono">
+                <li>Gateway API</li>
+                <li>mTLS AOP</li>
+                <li>GitOps Fleet</li>
+                <li>Strict CSP</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="card-content">
+              <div class="card-meta mono">
+                <span>MODULE 02</span>
+                <span class="badge">AI LABS</span>
+              </div>
+              <h3>Autonomous Systems</h3>
+              <p>
+                Multi-agent workflows, deterministic evaluation pipelines, and low-latency
+                model orchestration built for real-world engineering velocity.
+              </p>
+              <div class="mini-bars" aria-hidden="true">
+                <span class="bar bar-1"></span>
+                <span class="bar bar-2"></span>
+                <span class="bar bar-3"></span>
+                <span class="bar bar-4"></span>
+                <span class="bar bar-5"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="card-content">
+              <div class="card-meta mono">
+                <span>MODULE 03</span>
+                <span class="badge">CRAFT</span>
+              </div>
+              <h3>Kinetic Interfaces</h3>
+              <p>
+                Zero-bloat, GPU-accelerated web craft that respects motion preferences,
+                accessibility semantics, and sub-second first paint.
+              </p>
+              <div class="orbit-widget" aria-hidden="true">
+                <span class="orbit-ring orbit-ring-outer"></span>
+                <span class="orbit-ring orbit-ring-inner"></span>
+                <span class="orbit-core"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-wide spotlight-card reveal">
+            <div class="card-content split-card">
+              <div>
+                <div class="card-meta mono">
+                  <span>MODULE 04</span>
+                  <span class="badge">OBSERVABILITY</span>
+                </div>
+                <h3>Continuous Verification</h3>
+                <p>
+                  Every deployment is cryptographically pinned, security-hardened at the HTTP
+                  layer, and continuously audited across edge and origin.
+                </p>
+              </div>
+              <div class="signal-readout mono" aria-label="Live client viewport telemetry">
+                <div class="readout-row">
+                  <span class="readout-key">PROTOCOL</span>
+                  <span class="readout-val" id="tel-proto">HTTPS / H3</span>
+                </div>
+                <div class="readout-row">
+                  <span class="readout-key">VIEWPORT</span>
+                  <span class="readout-val" id="tel-viewport">-- x --</span>
+                </div>
+                <div class="readout-row">
+                  <span class="readout-key">SPECTRUM</span>
+                  <span class="readout-val" id="tel-theme">AURORA</span>
+                </div>
+                <div class="readout-row">
+                  <span class="readout-key">UTC CLOCK</span>
+                  <span class="readout-val" id="tel-clock">--:--:-- UTC</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="telemetry" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow mono">02 // INTERACTIVE SIGNAL</span>
+          <h2 class="section-title">A living surface, not a static brochure.</h2>
+        </div>
+
+        <div class="console-preview spotlight-card reveal">
+          <div class="console-bar">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mono console-title">oucn://signal-console — interactive</span>
+            <button type="button" id="preview-open-btn" class="btn-chip mono">Focus Terminal</button>
+          </div>
+          <div class="console-body mono" id="inline-console-log" aria-live="polite">
+            <div class="log-line log-muted">&gt; boot oucn.org --mode=spatial --csp=strict</div>
+            <div class="log-line log-ok">[OK] Authenticated Origin Pulls verified · TLS 1.3 active</div>
+            <div class="log-line log-ok">[OK] Zero third-party trackers · Zero unsafe inline scripts</div>
+            <div class="log-line log-accent">&gt; Tip: Press [K] or run "warp", "spectrum", "status" in Console.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="manifesto" class="section section-manifesto">
+      <div class="container manifesto-inner reveal">
+        <span class="eyebrow mono">03 // MANIFESTO</span>
+        <blockquote class="manifesto-quote">
+          Build systems that stay quiet under load, interfaces that feel weightless under the
+          cursor, and foundations clean enough to outlast the hype cycle.
+        </blockquote>
+        <div class="manifesto-foot mono">
+          <span>OUCN.ORG</span>
+          <span class="sep">/</span>
+          <span>ESTABLISHED 2026</span>
+          <span class="sep">/</span>
+          <a href="https://github.com/ioucode/oucn-site" class="inline-link" target="_blank" rel="noopener noreferrer">SOURCE ON GITHUB</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner mono">
+      <span>&copy; 2026 OUCN.ORG</span>
+      <span>CRAFTED WITH ZERO-BLOAT WEB STANDARDS</span>
+    </div>
+  </footer>
+
+  <div id="command-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span id="modal-title" class="mono">OUCN // SIGNAL CONSOLE</span>
+        <button type="button" id="modal-close" class="btn-close mono" aria-label="Close console">ESC</button>
+      </div>
+      <div id="modal-output" class="modal-output mono" aria-live="polite"></div>
+      <form id="command-form" class="modal-form" autocomplete="off">
+        <label for="command-input" class="sr-only">Enter command</label>
+        <span class="prompt-glyph mono" aria-hidden="true">&gt;</span>
+        <input
+          id="command-input"
+          type="text"
+          class="modal-input mono"
+          placeholder="Type help, status, warp, spectrum, clear..."
+          maxlength="64"
+          spellcheck="false"
+        >
+        <button type="submit" class="btn-chip mono">RUN</button>
+      </form>
+      <div class="modal-hints mono">
+        <button type="button" class="hint-chip" data-cmd="status">status</button>
+        <button type="button" class="hint-chip" data-cmd="warp">warp</button>
+        <button type="button" class="hint-chip" data-cmd="spectrum">spectrum</button>
+        <button type="button" class="hint-chip" data-cmd="architecture">architecture</button>
+        <button type="button" class="hint-chip" data-cmd="help">help</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
