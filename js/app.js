@@ -385,7 +385,7 @@ function initConsoleModal() {
   }
 
   function openModal(triggerEl) {
-    if (modal.open) return;
+    if (modal.hasAttribute("open")) return;
     lastTrigger = triggerEl || document.activeElement;
     if (output.childElementCount === 0) {
       seedWelcome();
@@ -394,15 +394,22 @@ function initConsoleModal() {
       modal.showModal();
     } else {
       modal.setAttribute("open", "");
+      modal.classList.add("is-fallback-open");
     }
     window.setTimeout(() => input.focus(), 20);
   }
 
   function closeModal() {
-    if (modal.open && typeof modal.close === "function") {
+    if (typeof modal.close === "function" && modal.open) {
       modal.close();
-    } else {
+      return;
+    }
+    if (modal.hasAttribute("open")) {
       modal.removeAttribute("open");
+      modal.classList.remove("is-fallback-open");
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
     }
   }
 
@@ -475,9 +482,14 @@ function initConsoleModal() {
   });
 
   window.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && modal.hasAttribute("open") && typeof modal.showModal !== "function") {
+      ev.preventDefault();
+      closeModal();
+      return;
+    }
     if ((ev.key === "k" || ev.key === "K") && (ev.metaKey || ev.ctrlKey)) {
       ev.preventDefault();
-      if (modal.open) {
+      if (modal.hasAttribute("open")) {
         closeModal();
       } else {
         openModal(document.activeElement);

@@ -828,7 +828,11 @@ body {
   letter-spacing: 0.08em;
 }
 
-/* Modal Console (native <dialog>) */
+/* Modal Console (native <dialog> with non-native fallback) */
+.modal-dialog:not([open]) {
+  display: none;
+}
+
 .modal-dialog {
   width: min(640px, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -839,6 +843,15 @@ body {
   color: var(--text);
   box-shadow: 0 32px 96px rgba(0, 0, 0, 0.8);
   overflow: hidden;
+}
+
+.modal-dialog.is-fallback-open {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  margin: 0;
 }
 
 .modal-dialog::backdrop {
@@ -934,6 +947,10 @@ html.js-reveal .reveal {
   opacity: 0;
   translate: 0 20px;
   transition: opacity 0.75s var(--ease-out), translate 0.75s var(--ease-out);
+}
+
+html.js-reveal .bento-card.reveal {
+  transition: border-color 0.3s ease, transform 0.28s var(--ease-out), opacity 0.75s var(--ease-out), translate 0.75s var(--ease-out);
 }
 
 html.js-reveal .reveal.is-visible {
